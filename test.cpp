@@ -27,6 +27,18 @@ int main()
     //now lets declare the weight matrix:
     std::vector<vector<double> > weight_matrix;
 
+
+    //defining the weight matrix for hidden layer:
+    for(int i = 0; i<features; i++)
+    {
+        vector<int> v;
+        for(int j = 0; j<hidden_lyrs; j++)
+        {
+            v.push_back(he_intialisation(features, gen));
+        }
+        weight_matrix.push_back(v);
+    }
+
     //define seed for gaussian generation:
     std::mt19937 gen(static_cast<unsigned int>(std::time(0)));
 
